@@ -1,7 +1,7 @@
-# Технический отчёт по проекту New Smart (`SmartTVTuner`, v1.1)
+# Технический отчёт по проекту New Smart (`SmartTVTuner`, v1.2)
 
 **Application ID:** `com.example.smarttvtuner`  
-**Текущая версия:** `v1.1` (`versionCode = 2`, `minSdk = 23`, `targetSdk = 34`, `compileSdk = 37`)  
+**Текущая версия:** `v1.2` (`versionCode = 3`, `minSdk = 23`, `targetSdk = 34`, `compileSdk = 37`)  
 **Размер release APK (R8 + resource shrinking):** `~4.90 МБ` (снижен с `22.45 МБ`, **-78.2%**)  
 **Стек:** Kotlin (Coroutines, Flow, StateFlow), Jetpack Compose for TV (`androidx.tv.material3`), AndroidX Media3 (`ExoPlayer`), Coil (`RGB_565`), NanoHTTPD, ZXing, `dev.mobile:dadb:1.2.7`.
 
@@ -29,7 +29,7 @@
    - **Тихая установка строго через бинарный `dadb.push` + `pm install -r -g` + удаление из `/data/local/tmp/`** (устранено зависание `dadb.install()` на Android 9).
    - Нативный `FileProvider`-фоллбэк с проверкой `canRequestPackageInstalls()` для устройств без ADB (Google TV).
    - На Android 13/14 автоматически снимает ограничение `appops set com.example.smarttvtuner ACCESS_RESTRICTED_SETTINGS allow` перед активацией `VoiceButtonService`.
-   - **OTA-автообновление:** `checkSelfUpdateFromGithub()` и `downloadAndInstallSelfUpdate()` из `jimahv/new-smart-tv/releases/latest` с семантическим сравнением версий, проверкой при включении ТВ (`init`), выходе из встроенного сна (`setSleepMode(false)`) и пробуждении экрана (`ACTION_SCREEN_ON`, не чаще 1 раза в 30 мин).
+   - **OTA-автообновление:** `checkSelfUpdateFromGithub()` и `downloadAndInstallSelfUpdate()` из `Wladawa/new-smart-tv/releases/latest` с семантическим сравнением версий, проверкой при включении ТВ (`init`), выходе из встроенного сна (`setSleepMode(false)`) и пробуждении экрана (`ACTION_SCREEN_ON`, не чаще 1 раза в 30 мин).
 4. **`AiAssistantManager.kt` + `MovieSearchOverlays.kt` + `GlassOverlays.kt` + `LauncherViewModel.kt`:**
    - Приоритет быстрой модели: `gemini-3.5-flash-lite` (~1.2 с) → `gemini-3.5-flash` → `gemini-2.5-flash`.
    - Строгое разделение кино-запросов и общих вопросов (`isMovieOrSeriesIntent` / `isGeneralKnowledgeQuery`) — ассистент больше не предлагает фильмы на обычные вопросы.
